@@ -1,0 +1,11 @@
+{ "frames": [
+  {"filename": "chip_1", "frame": {"x": 1, "y": 1, "w": 105, "h": 105}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 105, "h": 105}, "sourceSize": {"w": 105, "h": 105}, "duration": 100},
+  {"filename": "chip_5", "frame": {"x": 107, "y": 1, "w": 105, "h": 105}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 105, "h": 105}, "sourceSize": {"w": 105, "h": 105}, "duration": 100},
+  {"filename": "chip_10", "frame": {"x": 213, "y": 1, "w": 105, "h": 105}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 105, "h": 105}, "sourceSize": {"w": 105, "h": 105}, "duration": 100},
+  {"filename": "chip_25", "frame": {"x": 319, "y": 1, "w": 105, "h": 105}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 105, "h": 105}, "sourceSize": {"w": 105, "h": 105}, "duration": 100},
+  {"filename": "chip_50", "frame": {"x": 1, "y": 107, "w": 105, "h": 105}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 105, "h": 105}, "sourceSize": {"w": 105, "h": 105}, "duration": 100},
+  {"filename": "chip_100", "frame": {"x": 107, "y": 107, "w": 105, "h": 105}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 105, "h": 105}, "sourceSize": {"w": 105, "h": 105}, "duration": 100},
+  {"filename": "chip_500", "frame": {"x": 213, "y": 107, "w": 105, "h": 105}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 105, "h": 105}, "sourceSize": {"w": 105, "h": 105}, "duration": 100}
+ ],
+ "meta": {"app": "https://github.com/LibreSprite/LibreSprite/", "version": "1.2-dev (local build)", "image": "chips.png", "format": "RGBA8888", "size": {"w": 425, "h": 213}, "scale": "1", "frameTags": [], "layers": [{"name": "background", "opacity": 255, "blendMode": "normal"}, {"name": "numbers", "opacity": 255, "blendMode": "normal"}]}
+}
