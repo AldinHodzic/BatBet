@@ -11,7 +11,7 @@
             overflow: hidden;
         }
         body {
-            background: radial-gradient(circle at 50% 35%, #16241d 0%, #070d0a 85%);
+            background: #0a0514;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -32,44 +32,28 @@
 
         .poker-table {
             position: relative;
-            width: min(94vw, 980px);
-            height: min(64vh, 490px);
-            border-radius: 50%;
-            background:
-                radial-gradient(ellipse at center, #1f7d40 0%, #145c2d 58%, #0b361a 100%);
-            border: 14px solid #3c2415;
-            box-shadow:
-                0 0 0 3px #d4a63a,
-                0 0 0 6px #1c1009,
-                0 24px 60px rgba(0, 0, 0, 0.85),
-                inset 0 0 48px rgba(0, 0, 0, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .table-inner-ring {
-            position: absolute;
-            inset: 22px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(246, 211, 101, 0.25);
-            pointer-events: none;
+            width: min(94vw, calc(min(66vh, 560px) * 1.668));
+            height: auto;
+            aspect-ratio: 1024 / 614;
+            background: url("PNG-cards-1.3/pixil-frame-0.png") center / 100% 100% no-repeat;
         }
 
         .center-area {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            z-index: 2;
+            display: contents;
         }
 
         .status-bar {
+            position: absolute;
+            left: 50%;
+            top: 54.5%;
+            transform: translateX(-50%);
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            z-index: 3;
         }
         .badge {
             background: rgba(8, 16, 11, 0.88);
@@ -89,30 +73,26 @@
         }
 
         .table-cards {
-            display: flex;
-            gap: 8px;
+            position: absolute;
+            left: 32.1%;
+            top: 59.8%;
+            width: 35.8%;
+            height: 13.5%;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5.3%;
+            z-index: 3;
         }
         .card-slot {
-            width: clamp(54px, 6.8vw, 88px);
-            height: clamp(78px, 13.5vh, 126px);
-            border-radius: 10px;
-            border: 2px dashed rgba(246, 211, 101, 0.45);
-            background: rgba(4, 18, 9, 0.38);
-            box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.45);
+            width: auto;
+            height: 100%;
+            border: none;
+            background: none;
+            box-shadow: none;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-        }
-        .card-slot::before {
-            content: attr(data-label);
-            position: absolute;
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: rgba(246, 211, 101, 0.32);
-            pointer-events: none;
         }
         .card-slot .card {
             width: 100%;
@@ -126,7 +106,6 @@
             pointer-events: none;
         }
 
-        /* Seats arranged in an oval around the table */
         .seat {
             position: absolute;
             transform: translate(-50%, -50%);
@@ -165,18 +144,22 @@
             color: #f6d365;
             font-size: 10px;
         }
+        .seat-money {
+            font-size: 11px;
+            font-weight: 800;
+            color: #9be7a9;
+            letter-spacing: 0.4px;
+        }
         .seat-cards {
             display: flex;
             gap: 4px;
         }
-
-        /* 6 positions around the oval rim */
-        .seat-0 { left: 50%; top: 96%; background: rgba(9, 17, 12, 0.92); padding: 6px 12px 4px; }
-        .seat-1 { left: 10%; top: 72%; }
-        .seat-2 { left: 16%; top: 16%; }
-        .seat-3 { left: 50%; top: -2%; }
-        .seat-4 { left: 84%; top: 16%; }
-        .seat-5 { left: 90%; top: 72%; }
+        .seat-0 { left: 50%; top: 90%; background: rgba(9, 17, 12, 0.92); padding: 6px 12px 4px; }
+        .seat-1 { left: 11.7%; top: 71.2%; }
+        .seat-2 { left: 21.1%; top: 23.9%; }
+        .seat-3 { left: 50%; top: 10%; }
+        .seat-4 { left: 79.3%; top: 23.9%; }
+        .seat-5 { left: 88.6%; top: 71.2%; }
 
         .card {
             border-radius: 8px;
@@ -184,7 +167,7 @@
             opacity: 0;
             transform: translateY(-22px) scale(0.88);
             transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
-            image-rendering: pixelated;
+            image-rendering: auto;
         }
         .card.deal-in {
             opacity: 1;
@@ -299,15 +282,13 @@
         .chip-slot img {
             height: clamp(32px, 5vh, 46px);
             width: auto;
-            image-rendering: pixelated;
+            image-rendering: auto;
         }
     </style>
 </head>
 <body>
     <div class="room">
         <div class="poker-table">
-            <div class="table-inner-ring"></div>
-
             <div class="center-area">
                 <div class="status-bar">
                     <div class="badge stage" id="stage-label">Pre-flop</div>
@@ -316,16 +297,17 @@
                 </div>
 
                 <div class="table-cards">
-                    <div class="card-slot" data-label="Flop"><img src="" id="table1" class="card hidden-slot"></div>
-                    <div class="card-slot" data-label="Flop"><img src="" id="table2" class="card hidden-slot"></div>
-                    <div class="card-slot" data-label="Flop"><img src="" id="table3" class="card hidden-slot"></div>
-                    <div class="card-slot" data-label="Turn"><img src="" id="table4" class="card hidden-slot"></div>
-                    <div class="card-slot" data-label="River"><img src="" id="table5" class="card hidden-slot"></div>
+                    <div class="card-slot"><img src="" id="table1" class="card hidden-slot"></div>
+                    <div class="card-slot"><img src="" id="table2" class="card hidden-slot"></div>
+                    <div class="card-slot"><img src="" id="table3" class="card hidden-slot"></div>
+                    <div class="card-slot"><img src="" id="table4" class="card hidden-slot"></div>
+                    <div class="card-slot"><img src="" id="table5" class="card hidden-slot"></div>
                 </div>
             </div>
 
             <div class="seat seat-1" id="seat-1">
                 <div class="seat-meta"><span class="seat-name">P2</span><span class="seat-status" id="status-1">READY</span></div>
+                <div class="seat-money">$<span id="money-1">1000</span></div>
                 <div class="seat-cards">
                     <img id="p1-card1" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P2 Card 1">
                     <img id="p1-card2" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P2 Card 2">
@@ -334,6 +316,7 @@
 
             <div class="seat seat-2" id="seat-2">
                 <div class="seat-meta"><span class="seat-name">P3</span><span class="seat-status" id="status-2">READY</span></div>
+                <div class="seat-money">$<span id="money-2">1000</span></div>
                 <div class="seat-cards">
                     <img id="p2-card1" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P3 Card 1">
                     <img id="p2-card2" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P3 Card 2">
@@ -342,6 +325,7 @@
 
             <div class="seat seat-3" id="seat-3">
                 <div class="seat-meta"><span class="seat-name">P4</span><span class="seat-status" id="status-3">READY</span></div>
+                <div class="seat-money">$<span id="money-3">1000</span></div>
                 <div class="seat-cards">
                     <img id="p3-card1" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P4 Card 1">
                     <img id="p3-card2" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P4 Card 2">
@@ -350,6 +334,7 @@
 
             <div class="seat seat-4" id="seat-4">
                 <div class="seat-meta"><span class="seat-name">P5</span><span class="seat-status" id="status-4">READY</span></div>
+                <div class="seat-money">$<span id="money-4">1000</span></div>
                 <div class="seat-cards">
                     <img id="p4-card1" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P5 Card 1">
                     <img id="p4-card2" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P5 Card 2">
@@ -358,6 +343,7 @@
 
             <div class="seat seat-5" id="seat-5">
                 <div class="seat-meta"><span class="seat-name">P6</span><span class="seat-status" id="status-5">READY</span></div>
+                <div class="seat-money">$<span id="money-5">1000</span></div>
                 <div class="seat-cards">
                     <img id="p5-card1" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P6 Card 1">
                     <img id="p5-card2" class="card" src="PNG-cards-1.3/Card_back_01.svg.webp" alt="P6 Card 2">
@@ -366,6 +352,7 @@
 
             <div class="seat seat-0" id="seat-0">
                 <div class="seat-meta"><span class="seat-name">You</span><span class="seat-status" id="status-0">TURN</span></div>
+                <div class="seat-money">$<span id="money-0">0</span></div>
                 <div class="seat-cards">
                     <img id="card1" class="card" src="" alt="Card 1">
                     <img id="card2" class="card" src="" alt="Card 2">
@@ -396,8 +383,7 @@
             <div class="chip-slot" data-value="500"><div class="chip-badge"><span class="chip-count">1</span><span class="chip-val">$500</span></div><img src="PNG-cards-1.3/chip_500.png" alt="Chip 500"></div>
         </div>
     </div>
-</body>
-</html>
+
 <script>
     var PLAYER_COUNT = 6;
     var SYMBOLS = ["♠", "♥", "♦", "♣"];
@@ -426,7 +412,31 @@
     var currentBetToMatch = 0;
     var handOver = false;
 
-    /* 1. Pomocne funkcije za karte i spil */
+    var BOT_START_MONEY = 1500;
+    var botMoney = [0, BOT_START_MONEY, BOT_START_MONEY, BOT_START_MONEY, BOT_START_MONEY, BOT_START_MONEY];
+
+    function updateMoneyDisplay() {
+        var i = 0;
+        document.getElementById("money-0").textContent = getTotalChips();
+        for (i = 1; i < PLAYER_COUNT; i++) {
+            document.getElementById("money-" + i).textContent = botMoney[i];
+        }
+    }
+
+    function botPay(index, amount) {
+        var paid = Math.min(amount, botMoney[index]);
+        botMoney[index] -= paid;
+        return paid;
+    }
+
+    function payWinner(player, amount) {
+        if (player.id === 0) {
+            addChips(amount);
+        } else {
+            botMoney[player.id] += amount;
+        }
+    }
+
     function cardToSrc(card) {
         var symbol = card.slice(-1);
         var rank = card.slice(0, -1);
@@ -463,7 +473,6 @@
         return shuffleDeck(ordered);
     }
 
-    /* 2. Evaluacija poker ruku */
     function sortValuesDesc(values) {
         return values.slice().sort(function (a, b) {
             return b - a;
@@ -660,7 +669,6 @@
         return best;
     }
 
-    /* 3. Animacije i UI prikaz */
     function triggerDealAnimation(imgEl) {
         requestAnimationFrame(function () {
             imgEl.classList.add("deal-in");
@@ -730,7 +738,6 @@
         }
     }
 
-    /* 4. Upravljanje cipovima */
     function getChipSlotsSorted(desc) {
         var slots = Array.prototype.slice.call(document.querySelectorAll(".chip-slot"));
         var direction = desc === false ? -1 : 1;
@@ -790,14 +797,23 @@
     }
 
     function addChips(amount) {
-        var slot50 = document.querySelector('.chip-slot[data-value="50"]');
-        var countEl = slot50.querySelector(".chip-count");
-        var extra = Math.max(1, Math.floor(amount / 50));
-        countEl.textContent = Number(countEl.textContent) + extra;
-        slot50.classList.remove("empty");
+        var slots = getChipSlotsSorted(true);
+        var i = 0;
+        var value = 0;
+        var n = 0;
+        var countEl = null;
+        for (i = 0; i < slots.length; i++) {
+            value = Number(slots[i].dataset.value);
+            n = Math.floor(amount / value);
+            if (n > 0) {
+                countEl = slots[i].querySelector(".chip-count");
+                countEl.textContent = Number(countEl.textContent) + n;
+                slots[i].classList.remove("empty");
+                amount -= n * value;
+            }
+        }
     }
 
-    /* 5. Tok igre, botovi i showdown */
     function getActivePlayers() {
         var active = [];
         var i = 0;
@@ -807,16 +823,6 @@
             }
         }
         return active;
-    }
-
-    function hasUserInWinners(winners) {
-        var i = 0;
-        for (i = 0; i < winners.length; i++) {
-            if (winners[i].player.id === 0) {
-                return true;
-            }
-        }
-        return false;
     }
 
     function collectWinnerNames(winners) {
@@ -833,6 +839,7 @@
         var contenders = [];
         var topScore = null;
         var winners = [];
+        var share = 0;
         var i = 0;
 
         handOver = true;
@@ -842,9 +849,8 @@
         revealAllOpponents();
 
         if (winnerByFold) {
-            if (winnerByFold.id === 0) {
-                addChips(pot);
-            }
+            payWinner(winnerByFold, pot);
+            updateMoneyDisplay();
             logEl.textContent = winnerByFold.name + " wins $" + pot + " (others folded)";
             return;
         }
@@ -868,9 +874,11 @@
             }
         }
 
-        if (hasUserInWinners(winners)) {
-            addChips(Math.floor(pot / winners.length));
+        share = Math.floor(pot / winners.length);
+        for (i = 0; i < winners.length; i++) {
+            payWinner(winners[i].player, share);
         }
+        updateMoneyDisplay();
 
         if (winners.length === 1) {
             logEl.textContent = winners[0].player.name + " wins $" + pot + " (" + topScore.name + ")";
@@ -909,6 +917,8 @@
     }
 
     function startNewHand() {
+        var b = 0;
+
         deck = createDeck();
         handOver = false;
         stage = 0;
@@ -923,6 +933,13 @@
 
         updatePot(PLAYER_COUNT * 10);
         logEl.textContent = "6 players dealt (Antes: $" + pot + ")";
+
+        for (b = 1; b < PLAYER_COUNT; b++) {
+            botPay(b, 10);
+        }
+        spendChips(10);
+        updateMoneyDisplay();
+
         setActiveSeat(0);
         setControlsDisabled(false);
     }
@@ -960,17 +977,18 @@
             document.getElementById("p" + index + "-card2").classList.add("folded");
             logEl.textContent = bot.name + " folded";
         } else if (roll < 0.78) {
-            callAmt = Math.max(10, currentBetToMatch || 10);
+            callAmt = botPay(index, Math.max(10, currentBetToMatch || 10));
             updatePot(pot + callAmt);
             setSeatStatus(index, "CALL $" + callAmt, false);
             logEl.textContent = bot.name + " called $" + callAmt;
         } else {
-            raiseAmt = 20;
+            raiseAmt = botPay(index, 20);
             currentBetToMatch = raiseAmt;
             updatePot(pot + raiseAmt);
             setSeatStatus(index, "RAISE $" + raiseAmt, false);
             logEl.textContent = bot.name + " raised $" + raiseAmt;
         }
+        updateMoneyDisplay();
     }
 
     function runBotsTurn(index) {
@@ -1019,7 +1037,6 @@
         }, 380);
     }
 
-    /* 6. Dogadjaji (event handleri) */
     function handleSliderInput() {
         betPreview.textContent = slider.value;
     }
@@ -1047,6 +1064,7 @@
             logEl.textContent = "Not enough chips for Call!";
             return;
         }
+        updateMoneyDisplay();
         updatePot(pot + callAmount);
         setSeatStatus(0, "CALL $" + callAmount, false);
         setControlsDisabled(true);
@@ -1064,6 +1082,7 @@
             logEl.textContent = "Not enough chips for that bet!";
             return;
         }
+        updateMoneyDisplay();
         currentBetToMatch = betAmount;
         updatePot(pot + betAmount);
         setSeatStatus(0, "BET $" + betAmount, false);
@@ -1091,6 +1110,7 @@
             count -= 1;
             countEl.textContent = count;
             updatePot(pot + value);
+            updateMoneyDisplay();
             currentBetToMatch = Math.max(currentBetToMatch, value);
             slot.classList.toggle("empty", count === 0);
             logEl.textContent = "Added $" + value + " to pot";
@@ -1115,3 +1135,5 @@
     initEvents();
     startNewHand();
 </script>
+</body>
+</html>
