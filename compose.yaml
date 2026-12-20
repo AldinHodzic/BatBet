@@ -1,0 +1,10 @@
+services:
+  batbet:
+    build: .
+    container_name: batbet
+    ports:
+      - "8000:8000"
+    # easier editing: changes inside the local folder visible immediately in the container
+    volumes:
+      - .:/app
+    command: fastapi dev app.py --host 0.0.0.0 --port 8000
