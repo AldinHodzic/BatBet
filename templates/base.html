@@ -8,8 +8,11 @@
 <body>
   <nav>
     <a href="/">Home</a> |
+    {% block nav_links %}
     <a href="/about">About</a> |
-    <a href="/contact">Contact</a>
+    <a href="/contact">Contact</a> |
+    <a href="/login">Log in</a>
+    {% endblock %}
   </nav>
   <hr>
   {% block content %}{% endblock %}
