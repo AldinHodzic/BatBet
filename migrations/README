@@ -1,0 +1,50 @@
+## Database setup
+
+Requires Docker Desktop and Git.
+
+1. Clone the repo and open the project folder in a terminal.
+2. add .env file containing predetermined values
+3. Start everything:
+   ```
+   docker compose up -d --build
+   ```
+4. Wait until the database is healthy:
+   ```
+   docker compose ps
+   ```
+5. Create the tables:
+   ```
+   docker compose exec batbet alembic upgrade head
+   ```
+
+Done. To look at the data in DataGrip: host `localhost`, port `5432`, and the user, password and database from your `.env`.
+
+### After pulling new code
+
+Always run this, because someone may have added a migration:
+```
+docker compose up -d --build
+docker compose exec batbet alembic upgrade head
+```
+
+### Changing the database (add a table or column)
+
+1. Never change tables by hand in DataGrip. Always use a migration.
+2. Create a migration file:
+   ```
+   docker compose exec batbet alembic revision -m "add column x to players"
+   ```
+3. Open the new file in `migrations/versions/` and fill in:
+   - `upgrade()`: the SQL that makes the change, e.g.
+     `op.execute("ALTER TABLE players ADD COLUMN phone TEXT;")`
+   - `downgrade()`: the SQL that undoes it, e.g.
+     `op.execute("ALTER TABLE players DROP COLUMN phone;")`
+4. Test it: `alembic upgrade head`, then `alembic downgrade -1`, then `alembic upgrade head` again.
+5. Commit the migration file and open a pull request.
+
+### Rules
+
+- Never edit a migration that is already merged to `main`. Add a new one.
+- Never commit `.env`.
+- Tell the group before creating a migration (see below).
+- If you break your local database, reset it: `docker compose down -v`, then run the setup steps again. This deletes only your local data.
